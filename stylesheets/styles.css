@@ -187,6 +187,60 @@ section {
   z-index: 1;
 }
 
+.paper-with-cover {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.paper-with-cover p {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.paper-card a.paper-cover-link {
+  flex: 0 0 72px;
+  display: block;
+  position: relative;
+  margin-right: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.paper-cover-link img {
+  width: 72px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  border: 1px solid #d8d8d8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.paper-cover-badge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 3px 0 4px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: rgba(166, 124, 0, 0.9);
+  border-radius: 0 0 4px 4px;
+}
+
+.paper-card a.paper-cover-link:hover {
+  text-decoration: none;
+}
+
+.paper-card a.paper-cover-link:hover img {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
 /* Paper card paragraph styling */
 .paper-card p {
   margin-bottom: 8px;
@@ -221,28 +275,6 @@ section {
 /* First text node or first element should be bold if it's a title */
 
 /* Resource links (PDF, Code, etc.) - button style, small and subtle */
-/* These should NOT be bold, even if they're first child */
-/* Exception: dissertation title links should be normal bold links */
-#category-dissertation .paper-card p > a:first-child {
-  font-weight: bold !important;
-  display: inline;
-  padding: 0;
-  margin: 0;
-  background-color: transparent;
-  border: none;
-  border-radius: 0;
-  color: #39c;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-#category-dissertation .paper-card p > a:first-child:hover {
-  text-decoration: underline;
-  background-color: transparent;
-  border: none;
-  color: #069;
-}
-
 .paper-card a[href*=".pdf"],
 .paper-card a[href*="preprint"],
 .paper-card a[href*="github.com"],
@@ -289,6 +321,29 @@ section {
 .paper-card p > a:first-child[href*="jiqizhixin.com"],
 .paper-card p > a:first-child[href*="slides"] {
   font-weight: normal !important;
+}
+
+#category-dissertation .paper-card p > strong a,
+#category-dissertation .paper-card a[href*="Dissertation.pdf"] {
+  font-weight: bold !important;
+  display: inline;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  color: #39c;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: inherit;
+}
+
+#category-dissertation .paper-card p > strong a:hover,
+#category-dissertation .paper-card a[href*="Dissertation.pdf"]:hover {
+  text-decoration: underline;
+  background-color: transparent;
+  border: none;
+  color: #069;
 }
 
 /* Regular links (not resource links) - keep normal weight */
@@ -397,6 +452,18 @@ footer {
 
   header li, header ul li + li + li {
     width:33%;
+  }
+
+  .paper-with-cover {
+    gap: 10px;
+  }
+
+  .paper-card a.paper-cover-link {
+    flex-basis: 64px;
+  }
+
+  .paper-cover-link img {
+    width: 64px;
   }
 }
 
